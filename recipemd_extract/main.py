@@ -44,7 +44,7 @@ def writeRecipe(recipe, file=None):
 		filename = file.name
 	else:
 		joinedTitle = '_'.join(recipe.title.lower().split())
-		filename = ''.join(c for c in joinedTitle if (c.isalnum() or c in '._')) + '.md'
+		filename = ''.join(c for c in joinedTitle if (c.isalnum() or c in '._-')) + '.md'
 		file = codecs.open(filename, 'w', encoding="utf-8")
 	with file:
 		file.write(RecipeSerializer().serialize(recipe))
@@ -68,6 +68,7 @@ def main():
 	else:
 		print(recipe, file=sys.stderr)
 		print ('Could not extract recipe')
+		sys.exit(1)
 
 
 if __name__ == "__main__":
